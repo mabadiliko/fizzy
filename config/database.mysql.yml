@@ -26,19 +26,21 @@ test:
     database: fizzy_test_cable
     migrations_paths: db/cable_migrate
 
+# MYSQL_DATABASE names the primary database. The cable, queue and cache
+# databases take its name plus _cable, _queue and _cache.
 production:
   primary:
     <<: *default
-    database: fizzy_production
+    database: <%= ENV.fetch("MYSQL_DATABASE", "fizzy_production") %>
   cable:
     <<: *default
-    database: fizzy_production_cable
+    database: <%= ENV.fetch("MYSQL_DATABASE", "fizzy_production") %>_cable
     migrations_paths: db/cable_migrate
   queue:
     <<: *default
-    database: fizzy_production_queue
+    database: <%= ENV.fetch("MYSQL_DATABASE", "fizzy_production") %>_queue
     migrations_paths: db/queue_migrate
   cache:
     <<: *default
-    database: fizzy_production_cache
+    database: <%= ENV.fetch("MYSQL_DATABASE", "fizzy_production") %>_cache
     migrations_paths: db/cache_migrate
